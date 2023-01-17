@@ -76,6 +76,6 @@
   * [Usage](https://github.com/zeta-group/zt-bcc/wiki/CommandLineOptions#usage)
     * [Options](https://github.com/zeta-group/zt-bcc/wiki/CommandLineOptions#options)
     * [Cache options](https://github.com/zeta-group/zt-bcc/wiki/CommandLineOptions#cache-options)
-  * [Using ZT-BCC with SLADE](https://github.com/zeta-group/zt-bcc/wiki/CommandLineOptions#using-bcc-with-slade)
+  * [Using ZT-BCC with SLADE](https://github.com/zeta-group/zt-bcc/wiki/CommandLineOptions#using-zt-bcc-with-slade)
 * [Resources](https://github.com/zeta-group/zt-bcc/wiki/Resources)
 * [Credits](https://github.com/zeta-group/zt-bcc/wiki/Credits)

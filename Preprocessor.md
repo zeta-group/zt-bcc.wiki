@@ -1,12 +1,34 @@
-The BCS preprocessor attempts to replicate much of the behavior of the C (C99) preprocessor. The preprocessor is case-sensitive. To be compatible with ACS, the preprocessor-based `#define` and `#include` directives only get executed if they appear in an `#if/#ifdef/#ifndef` block:
+
+The BCS preprocessor attempts to replicate much of the behavior of the C (C99) preprocessor. The preprocessor is case-insensitive. To be compatible with ACS, the preprocessor-based `#define` and `#include` directives only get executed if they appear in an `#if/#ifdef/#ifndef` block:
 
 ```
 #if 1
    #define MAKE_STR( arg ) #arg
 #endif
 
-script MAKE_STR( 1 2 3 ) open {
+script MAKE_STR( 1 2 3 ) enter {
    Print( s: MAKE_STR( Hello World! ) );
+}
+```
+
+Alternatively, the pragmas `#pragma raw include/define on/off` can be used to toggle preprocessor `#include` and/or `#define`, respectively, from that point in the file onward.
+
+```
+#pragma raw define on
+
+#define MAKE_STR( arg ) #arg
+
+script MAKE_STR( 1 2 3 ) enter {
+   Print( s: MAKE_STR( Hello World! ) );
+}
+```
+The main difference from regular ACS `#include` is that preprocessor include may appear almost anywhere in the file, as long as it is at the start of a line, whereas the ACS directive may only occur at global scope. That means that this is possible when using preprocessor `#include`, but not with the ACS version:
+```
+#pragma raw include on
+
+script "Include_Test" enter
+{
+   #include "acscode.txt"
 }
 ```
 
@@ -15,7 +37,7 @@ script MAKE_STR( 1 2 3 ) open {
 The compiler performs _string literal concatenation_: adjacent string literals are combined to form a single string literal. This can be used to break up a long string literal into smaller parts, making it easier to see the whole string:
 
 ```
-script "Main" open {
+script "Main" enter {
    Print( s:
       "This is a very long string. It will require a lot of horizontal "
       "scrolling to see it all. Horizontal scrolling is not fun. Thankfully, "
@@ -29,7 +51,7 @@ script "Main" open {
 A line of code can be broken up into multiple lines. To break up a line, position your cursor somewhere on the line, type in a backslash character, then press Enter. Make sure no other characters follow the backslash, not even whitespace characters like tabs and spaces.
 
 ```
-script "Main" open {
+script "Main" enter {
    str reallyniceintro = "Hello, World!";
    Print( s: really\
 nice\
@@ -53,7 +75,7 @@ Line concatenation is useful for breaking up a long macro into multiple shorter 
 
 #endif
 
-script "Main" open {
+script "Main" enter {
    LOOP( Print( s: "Hello, World" ), 10 );
 }
 ```

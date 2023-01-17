@@ -1,3 +1,4 @@
+
 Namespaces in BCS work similar to namespaces in other languages like C++ and C#. The `.` operator is used to access the objects of a namespace:
 
 ```
@@ -7,7 +8,7 @@ namespace Test {
    enum { C = 321 };
 }
 
-script "Main" open {
+script "Main" enter {
    Test.v = Test.C;
    Test.F(); // Output: 321
 }
@@ -31,7 +32,7 @@ To avoid confusion with `global` variables, the global namespace is called _the 
 int a = 123;
 namespace Test {
    int a = 321;
-   script "Main" open {
+   script "Main" enter {
       Print( d: a ); // Output: 321
       Print( d: upmost.a ); // Output: 123
    }
@@ -46,12 +47,12 @@ The following example uses `__NAMESPACE__`. Note that the string returned is in 
 
 ```
 namespace A.B.C {
-   script 1 open {
+   script 1 enter {
       Print( s: __NAMESPACE__ ); // Output: a.b.c
    }
 }
 
-script 2 open {
+script 2 enter {
    Print( s: __NAMESPACE__ ); // Output:
 }
 ```
@@ -62,7 +63,7 @@ The `strict` qualifier enables [strong types](https://github.com/wormt/bcc/wiki/
 
 ```
 strict namespace Test {
-   script "Main" open {
+   script "Main" enter {
       int value1 = "abc"; // Error: initializer of wrong type.
       str value2 = "abc"; // All good.
    }
@@ -73,7 +74,7 @@ The `strict` qualifier also enables [block scoping](https://github.com/wormt/bcc
 
 ```
 strict namespace Test {
-   script "Main" open {
+   script "Main" enter {
       int var = 123;
       {
          int var = 321;
@@ -89,7 +90,7 @@ If you don't want to use namespaces but still want strong types and block scopin
 strict namespace {
    // Value and variable must have the same type:
    int a = ( int ) "abc";
-   script "Main" open {
+   script "Main" enter {
       // Block scoping enabled by default. No need for the `let` keyword:
       for ( int i = 0; i < 10; ++i ) {}
       for ( int i = 0; i < 10; ++i ) {}
@@ -119,7 +120,7 @@ namespace Test {
 // All of the objects in the `Test` namespace will now be available.
 using Test;
 
-script "Main" open {
+script "Main" enter {
    v = C;
    F();
 }
@@ -144,8 +145,9 @@ namespace Test {
 // `CONSTANT`.
 using Test: v, CONSTANT = C;
 
-script "Main" open {
+script "Main" enter {
    v = CONSTANT;
    Test.F(); // Output: 321
 }
 ```
+

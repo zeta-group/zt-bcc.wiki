@@ -1,3 +1,4 @@
+
 It is not necessary to `#include "zcommon.acs"` in order to use the boolean literals. The boolean literals `true` and `false` are now keywords.
 
 ---
@@ -5,7 +6,7 @@ It is not necessary to `#include "zcommon.acs"` in order to use the boolean lite
 The assignment operation now produces a result. The result is the value being assigned. As a consequence, you can chain together multiple assignments or use an assignment in a condition.
 
 ```
-script "Main" open {
+script "Main" enter {
    int a, b, c;
    a = b = c = 123; // `a`, `b`, and `c` now have the value 123.
 
@@ -58,7 +59,7 @@ script "Main" open {
 Along with decimal and hexadecimal literals, there are now also octal and binary literals. Octal literals are base-8 numbers, use the digits, 0 to 7, and start with `0o`. Binary literals are base-2 numbers, use the digits, 0 and 1, and start with `0b`.
 
 ```
-script "Main" open {
+script "Main" enter {
    Print( d: 0b101 ); // Output: 5
    Print( d: 0o123 ); // Output: 83
 }
@@ -69,7 +70,7 @@ script "Main" open {
 Like ACS, BCS supports radix constants, which allow you to specify the base of the number. The base can range from 2 to 36. The valid digits are, 0 to 9, and after that, `a` to `z`. The base and the number are separated by `r` (works only in BCS) or `_` (works in both BCS and ACS):
 
 ```
-script "Main" open {
+script "Main" enter {
    Print( d: 2r101 ); // Base-2 (Binary). Output: 5
    Print( d: 8r123 ); // Base-8 (Octal). Output: 83
    Print( d: 16_FF ); // Base-16 (Hexadecimal). Output: 255
@@ -82,7 +83,7 @@ script "Main" open {
 To improve readability of long numbers, a single quotation mark (`'`) can be used to separate digits into easily recognizable groups:
 
 ```
-script "Main" open {
+script "Main" enter {
    Print( d: 2'000'000'000 ); // Output: 2000000000
    Print( d: 0b'1101'0111'0100'0110 ); // Output: 55110
 }
@@ -98,7 +99,7 @@ script "Main" open {
 The `?:` operator is similar to the `if` statement. The left operand is evaluated first. If the result is `true`, then the middle operand is evaluated and returned; otherwise, the right operand is evaluated and returned:
 
 ```
-script "Main" open {
+script "Main" enter {
    Print( d: 1 ? 123 : 321 ); // Output: 123
    Print( d: 0 ? 123 : 321 ); // Output: 321
 }
@@ -107,7 +108,7 @@ script "Main" open {
 The middle operand can be left out. In this case, the left operand is evaluated first. After an implicit conversion to `bool`, if the result is `true`, then the result before the implicit conversion is returned; otherwise, the right operand is evaluated and returned:
 
 ```
-script "Main" open {
+script "Main" enter {
    Print( d: 123 ?: 321 ); // Output: 123
    Print( d: 0 ?: 321 );   // Output: 321
 }

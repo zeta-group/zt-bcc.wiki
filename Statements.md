@@ -1,3 +1,4 @@
+
 ## Variable Declaration as Condition
 
 For the `if`, `switch`, `while`, `until`, and `for` statements, you can declare
@@ -5,7 +6,7 @@ and use a variable as the condition at the same time. The variable is first
 initialized, and the value of the variable is then used as the condition:
 
 ```
-script "Main" open {
+script "Main" enter {
    // This if-statement will only be executed if `value` is nonzero.
    if ( let int value = Random( 0, 5 ) ) {
       Print( d: value );
@@ -18,7 +19,7 @@ expression. The variable must be used in the expression, and the expression
 becomes the condition:
 
 ```
-script "Main" open {
+script "Main" enter {
    // This if-statement will only be executed if `value` is greater than 3.
    if ( let int value = Random( 0, 5 ); value > 3 ) {
       Print( d: value );
@@ -44,7 +45,7 @@ collection, and the characters of the string are the items. `value` is a
 variable that will contain the current item being looked at:
 
 ```
-script "Main" open {
+script "Main" enter {
    static int set[] = { 1, 2, 3 };
    foreach ( let int number; set ) {
       Print( d: number );
@@ -57,7 +58,7 @@ called the `key` variable. The `key` variable will contain the index of the
 array element or string character:
 
 ```
-script "Main" open {
+script "Main" enter {
    static int set[] = { 1, 2, 3 };
    foreach ( let int index, number; set ) {
       Print( s: "set[", d: index, s: "] == ", d: number );
@@ -70,7 +71,7 @@ different variables by separating them with a semicolon:
 
 ```
 strict namespace {
-   script "Main" open {
+   script "Main" enter {
       static fixed set[] = { 1.0, 2.0, 3.0 };
       foreach ( int index; fixed number; set ) {
          Print( s: "set[", d: index, s: "] == ", f: number );
@@ -85,7 +86,7 @@ value:
 
 ```
 strict namespace {
-   script "Main" open {
+   script "Main" enter {
       static fixed set[] = { 1.0, 2.0, 3.0 };
       foreach ( int index; fixed number; set ) {
          ++index;
@@ -117,7 +118,7 @@ name, followed by a colon character. There must be no duplicate labels inside
 the same script or function.
 
 ```
-script "main" open {
+script "main" enter {
    goto bottom;
    top:
    Print( s: "top" );
@@ -152,7 +153,7 @@ may be included in the error message.
 
 
 ```
-script "Main" open {
+script "Main" enter {
    enum { A, B, C } d = C;
    switch ( d ) {
    case A:
@@ -180,7 +181,7 @@ expression between parentheses, and ends with a block, which is called the body 
 message-building block:
 
 ```
-script "Main" open {
+script "Main" enter {
    buildmsg ( Print() ) {
       Append( s: "abc", d: 123, c: '!' );
    }
@@ -200,7 +201,7 @@ types that are supported by `Print()`.
 The following example is a little more interesting. In this example, a border is drawn below a message:
 
 ```
-script "Main" open {
+script "Main" enter {
    buildmsg ( Print() ) {
       str text = "Message-building blocks are awesome!";
       Append( s: text, c: '\n' );
@@ -219,7 +220,7 @@ semicolon (`;`) that separates the message argument from the rest of the argumen
 ```
 #include "zcommon.h"
 
-script "Main" open {
+script "Main" enter {
    buildmsg ( HudMessage( HUDMSG_PLAIN, 1, CR_BLUE, 1.5, 0.5, 5.0 ) ) {
       Append( s: "abc", d: 123, c: '!' );
    }
@@ -230,7 +231,7 @@ script "Main" open {
 The following example shows how to use `StrParam()` with a message-building block:
 
 ```
-script "Main" open {
+script "Main" enter {
    str s;
    buildmsg ( s = StrParam() ) {
       Append( s: "abc", d: 123, c: '!' );
@@ -248,7 +249,7 @@ str CreateMessage() {
    }
 }
 
-script "Main" open {
+script "Main" enter {
    Print( s: CreateMessage() );
    // Output: 123abc!
 }

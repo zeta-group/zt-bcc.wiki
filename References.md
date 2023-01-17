@@ -1,3 +1,4 @@
+
 __NOTE:__ At this time, due to lack of support for non-function references in the game engine, references to arrays and structure variables have the following restrictions: 
 
 * Only references to _private_ arrays and structure variables can be assigned to variables and passed to functions.
@@ -18,7 +19,7 @@ In C, when you specify an array, it "decays" into a pointer to the first element
 private int a[] = { 1, 2, 3 };
 private int b[] = { 6, 5, 4 };
 
-script "Main" open {
+script "Main" enter {
    PrintArray( a );
    PrintArray( b );
 }
@@ -49,7 +50,7 @@ struct NumberT {
 // and passed around to functions.
 private NumberT someNumber = { 123 };
 
-script "Main" open {
+script "Main" enter {
    NumberT& number = someNumber;
    Print( d: number.value ); // Output: 123
    ChangeNumber( number );
@@ -75,7 +76,7 @@ Similar to arrays and structure variables, when you specify a function, what you
 void F1() { Print( s: "F1() called" ); }
 void F2() { Print( s: "F2() called" ); }
 
-script "Main" open {
+script "Main" enter {
    void function()& f = F1;
    f(); // Output: F1() called
    f = F2;
@@ -88,7 +89,7 @@ script "Main" open {
 The _null reference_ is an invalid reference. A <em>nullable reference</em> is a reference that can either be a valid reference or the null reference. Nullable references can only be assigned to variables of nullable reference type. A nullable reference type is marked with a question mark (`?`) instead of an ampersand (`&`):
 
 ```
-script "Main" open {
+script "Main" enter {
    int[]? r = null;
    struct S { int a; }? r2 = null;
    void function()? r3 = null;
@@ -100,7 +101,7 @@ script "Main" open {
 The null reference cannot be dereferenced. Everytime you use a nullable reference, the game will check the reference. If it is the null reference, an error will be reported in the console and the current script will be terminated:
 
 ```
-script "Main" open {
+script "Main" enter {
    int[]? r = null;
    r[ 0 ] = 123; // Prints error and terminates script.
 }
@@ -111,7 +112,7 @@ script "Main" open {
 A nullable reference cannot be assigned to a non-nullable reference variable. The `!!` operator confirms that a nullable reference is not the null reference by performing the above null check and returns the nullable reference as a non-nullable reference:
 
 ```
-script "Main" open {
+script "Main" enter {
    static int a[] = { 1, 2, 3 };
    int[]? r = a;
    // `r` refers to a valid reference, so will succeed.

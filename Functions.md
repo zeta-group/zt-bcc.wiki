@@ -37,7 +37,7 @@ int Sum( int used1, int, int used2 ) {
    return used1 + used2;
 }
 
-script "Main" open {
+script "Main" enter {
    Print( d: Sum( 100, 0, 200 ) ); // Output: 300
 }
 ```
@@ -66,7 +66,7 @@ void Greet( str who = "Mate" ) {
    Print( s: "Hello, ", s: who, s: "!" );
 }
 
-script "Main" open {
+script "Main" enter {
    Greet( "Fine Fella" ); // Output: Hello, Fine Fella!
    Greet();               // Output: Hello, Mate!
 }
@@ -92,7 +92,7 @@ A function can be declared inside a script or inside another function. Such a
 function is called a <em>nested function</em>:
 
 ```
-script "Main" open {
+script "Main" enter {
    void Greet() {
       Print( s: "Hello, World!" );
    }
@@ -105,7 +105,7 @@ script "Main" open {
 Functions can be nested arbitrarily deep:
 
 ```
-script "Main" open {
+script "Main" enter {
    void F1() {
       Print( s: "F1()" );
       void F2() {
@@ -126,7 +126,7 @@ script "Main" open {
 A nested function can access the local variables located outside of it:
 
 ```
-script "Main" open {
+script "Main" enter {
    str msg;
    void ShowMsg() {
       Print( s: msg );
@@ -147,7 +147,7 @@ type will be `void`:
 ```
 strict namespace {
 
-script "Main" open {
+script "Main" enter {
    auto F1() {} // Same as: void F1() {}
    auto F2() { return; } // Same as: void F2() {}
    auto F3() { return "abc"; } // Same as: str F3() {}
@@ -179,7 +179,7 @@ _Calling a nested function recursively too many times will eventually crash the 
 You can declare and call a nested function at the same time. Such a nested function is called a <em>function literal</em>:
 
 ```
-script "Main" open {
+script "Main" enter {
    Print( s: "Sum: ", d: ( auto() ) {
       int sum = 0, i = 1;
       while ( i <= 10 ) {
@@ -194,7 +194,7 @@ script "Main" open {
 The above code is equivalent to the following code:
 
 ```
-script "Main" open {
+script "Main" enter {
    auto CalculateSum() {
       int sum = 0, i = 1;
       while ( i <= 10 ) {

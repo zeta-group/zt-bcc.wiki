@@ -1,3 +1,4 @@
+
 When a script has no parameters, the `void` keyword is not necessary. The
 parentheses are not required either:
 
@@ -20,7 +21,7 @@ script "Test" ( int used1, int, int used2 ) {
    Print( d: used1 + used2 ); // Output: 400
 }
 
-script "Main" open {
+script "Main" enter {
    ACS_NamedExecute( "Test", 0, 100, 200, 300 );
 }
 ```
@@ -35,11 +36,11 @@ In a script, the magic identifier, `__SCRIPT__`, is a string literal that
 contains either the name or number of the current script:
 
 ```
-script 123 open {
+script 123 enter {
    Print( s: __SCRIPT__ ); // Output: 123
 }
 
-script "abc" open {
+script "abc" enter {
    Print( s: __SCRIPT__ ); // Output: abc
 }
 ```

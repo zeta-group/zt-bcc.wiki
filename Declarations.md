@@ -1,7 +1,8 @@
+
 A namespace object does not need to be declared before it can be used. In the following example, a variable, a constant, and a function are used before they are declared:
 
 ```
-script "Main" open {
+script "Main" enter {
    v = C;
    F(); // Output: 123
 }
@@ -64,7 +65,7 @@ script "DeathCounter" death {
 You can specify the length of world and global arrays. World and global arrays can be multidimensional.
 
 ```
-script "Main" open {
+script "Main" enter {
    global int 1:array[ 10 ];
    global int 2:multiArray[ 10 ][ 20 ];
    array[ 0 ] = 123;
@@ -81,7 +82,7 @@ Enumerations, structures, and type aliases can be nested inside scripts or funct
 A local scope is created by the block statement, statements that support a variable declaration as a condition, and the initialization part of the `for` and `foreach` loops. To put your objects in local scope, prefix the declarations with the `let` keyword: 
 
 ```
-script "Main" open {
+script "Main" enter {
    let int var = 123;
    {
       // This `var` hides the outer `var` and will not be visible after the
@@ -99,7 +100,7 @@ In a namespace block qualified with `strict`, the `let` keyword is implied, so y
 // In a namespace block, the `let` keyword is not necessary.
 strict namespace {
 
-script "Main" open {
+script "Main" enter {
    int var = 123;
    {
       // This `var` hides the outer `var` and will not be visible after the
@@ -113,6 +114,28 @@ script "Main" open {
 }
 ```
 
+<h4>Static variables</h4>
+
+Variables inside scripts/functions can be qualified with `static`. Like in C, this means that the variable will retain it's value across script/function calls:
+
+```
+strict namespace {
+
+void StaticTestFunc ()
+{
+   static int statVar = 10;
+   Print(i:statVar);
+   ++statVar;
+}
+
+script "Main" enter {
+   StaticTestFunc(); // Output: 10
+   StaticTestFunc(); // Output: 11
+}
+
+}
+```
+
 <h4>Type deduction</h4>
 
 When the variable type is `auto`, the compiler will deduce the type of the variable from its initializer. The variable type will be whatever the type of the initializer is. For example, if the variable is initialized with an integer such as 123, the type of the variable will be `int`; or if the variable is initialized with a string, the type of the variable will be `str`:
@@ -120,7 +143,7 @@ When the variable type is `auto`, the compiler will deduce the type of the varia
 ```
 strict namespace {
 
-script "Main" open {
+script "Main" enter {
    auto number = 123;    // Same as: int number = 123;
    auto string = "abc";  // Same as: str string = "abc";
    static fixed array[] = { 1.0, 2.0, 3.0 };
@@ -136,7 +159,7 @@ When an enumerator is the initializer, the base type of the enumeration will be 
 ```
 strict namespace {
 
-script "Main" open {
+script "Main" enter {
    enum FruitT { APPLE, ORANGE, PEAR };
    auto f1 = ORANGE;     // Same as: int f1 = ORAGE;
    auto enum f2 = PEAR;  // Same as: FruitT f2 = PEAR;
@@ -216,7 +239,7 @@ enum : str {
    FRUIT_PEAR = "Pear"
 };
 
-script "Main" open {
+script "Main" enter {
    // Output: AppleOrangePear
    Print( s: FRUIT_APPLE + FRUIT_ORANGE + FRUIT_PEAR );
 }
@@ -235,7 +258,7 @@ enum Fruit {
    FRUIT_PEAR
 };
 
-script "Main" open {
+script "Main" enter {
    enum Fruit f = FRUIT_PEAR; // Works fine. Initializer is an enumerator.
    f = 2; // Error: value assigned not an enumerator.
 }
@@ -281,7 +304,7 @@ struct Boss {
 // Declare and initialize a structure variable.
 struct Boss bigBoss = { 123, "Really Mean Boss" };
 
-script "Main" open {
+script "Main" enter {
    // Output: Boss ID is 123
    Print( s: "Boss ID is ", d: bigBoss.id );
    // Output: Boss name is Really Mean Boss

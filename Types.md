@@ -1,3 +1,4 @@
+
 <h3>Strong Types</h3>
 
 When assigning a value to a variable, the type of the value must match the type of the variable.
@@ -20,7 +21,7 @@ You can force the compiler to treat a value of one type as a value of another ty
 ```
 strict namespace {
 
-script "Main" open {
+script "Main" enter {
    Print( d: ( int ) "abc" );
    Print( s: ( str ) 0 );
 }
@@ -257,7 +258,7 @@ The `str` type has a function called `length()`. This function returns the lengt
 ```
 strict namespace {
 
-script "Main" open {
+script "Main" enter {
    // Same as: Print( d: StrLen( "Hello, World!" ) );
    Print( d: "Hello, World!".length() ); // Output: 13
 }
@@ -274,7 +275,7 @@ strict namespace {
 
 int a[] = { 1, 2, 3 };
 
-script "Main" open {
+script "Main" enter {
    Print( d: a.length() ); // Output: 3
 }
 

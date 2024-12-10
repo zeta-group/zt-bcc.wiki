@@ -14,6 +14,7 @@
 * [Expressions](https://github.com/zeta-group/zt-bcc/wiki/Expressions)
 * [Miscellaneous](https://github.com/zeta-group/zt-bcc/wiki/Miscellaneous)
 * [Grammar](https://github.com/zeta-group/zt-bcc/wiki/Grammar)
+* [libbcs](https://github.com/zeta-group/zt-bcc/wiki/libbcs)
 
 ##### BCC
 * [Command-Line Options](https://github.com/zeta-group/zt-bcc/wiki/CommandLineOptions)

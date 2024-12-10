@@ -2,10 +2,10 @@
 
 ##### BCS
 * [Incompatibilities with ACS](https://github.com/zeta-group/zt-bcc/wiki/IncompatibilitiesWithAcs)
-* [Libraries](https://github.com/zeta-group/zt-bcc/Libraries)
-* [Preprocessor](https://github.com/zeta-group/zt-bcc/Preprocessor)
-* [Namespaces](https://github.com/zeta-group/zt-bcc/Namespaces)
-* [Declarations](https://github.com/zeta-group/zt-bcc/Declarations)
+* [Libraries](https://github.com/zeta-group/zt-bcc/wiki/Libraries)
+* [Preprocessor](https://github.com/zeta-group/zt-bcc/wiki/Preprocessor)
+* [Namespaces](https://github.com/zeta-group/zt-bcc/wiki/Namespaces)
+* [Declarations](https://github.com/zeta-group/zt-bcc/wiki/Declarations)
 * [Functions](https://github.com/zeta-group/zt-bcc/wiki/Functions)
 * [Scripts](https://github.com/zeta-group/zt-bcc/wiki/Scripts)
 * [Statements](https://github.com/zeta-group/zt-bcc/wiki/Statements)

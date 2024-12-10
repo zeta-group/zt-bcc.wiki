@@ -1,0 +1,1 @@
+![squidward enters void](https://files.catbox.moe/05lr3p.gif)

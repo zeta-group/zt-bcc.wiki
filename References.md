@@ -1,5 +1,5 @@
 
-__NOTE:__ At this time, due to lack of support for non-function references in the game engine, references to arrays and structure variables have the following restrictions: 
+__NOTE:__ At this time, due to lack of support for non-function references in the game engine, references to arrays and structure variables (in the default address space) have the following restrictions: 
 
 * Only references to _private_ arrays and structure variables can be assigned to variables and passed to functions.
 * References to arrays and structure variables cannot be shared between libraries. That means you cannot pass an array reference to another library, and you cannot use an array reference in, or returned from, another library.
@@ -123,3 +123,19 @@ script "Main" enter {
    r2 = r!!;
 }
 ```
+
+<h4>Pointers</h4>
+zt-bcc introduces a pointer type, which is specified by using `*` in place of `?`/`&`, primarily for interoperability with other compilers and extreme performance requirements. Unlike reference types, array length is **not** passed around, and null checks aren't done. Pointers are exchangeable with nullable references to structures and functions of the same type, but pointers to arrays cannot be implicitly cast to nullable references to arrays.
+
+<h4>Address spaces</h4>
+zt-bcc introduces the ability to have references and pointers into any world/global array. The syntax is as follows:
+
+```
+struct foo world:0* bar;
+void[] global:0? baz;
+```
+
+That is, `world/global:index` after the type but before `?`/`*`, where `index` is the index of the global array to be pointed to.
+
+<h4>Void array references</h4>
+Much like void pointers in C, void array references in zt-bcc are the generic reference/pointer type. They cannot be dereferenced, but they can be implicitly converted to and from any other structure/array reference/pointer type.

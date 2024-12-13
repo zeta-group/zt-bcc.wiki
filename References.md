@@ -46,7 +46,7 @@ struct NumberT {
    int value;
 };
 
-// Only references to private variables can be assigned to reference variables
+// Only references to internal variables can be assigned to reference variables
 // and passed around to functions.
 internal NumberT someNumber = { 123 };
 

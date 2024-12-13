@@ -1,7 +1,7 @@
 
-__NOTE:__ At this time, due to lack of support for non-function references in the game engine, references to arrays and structure variables (in the default address space) have the following restrictions: 
+__NOTE:__ At this time, due to lack of support for non-function references in the game engine, references to arrays and structure variables (in the default address space, that is, when not using world/global references/pointers) have the following restrictions: 
 
-* Only references to _private_ arrays and structure variables can be assigned to variables and passed to functions.
+* Only references to _internal_ arrays and structure variables can be assigned to variables and passed to functions.
 * References to arrays and structure variables cannot be shared between libraries. That means you cannot pass an array reference to another library, and you cannot use an array reference in, or returned from, another library.
 
 <h4>Array references</h4>
@@ -15,9 +15,9 @@ In C, when you specify an array, it "decays" into a pointer to the first element
 ```
 #library "reftest"
 
-// Only references to private variables can be passed around to functions.
-private int a[] = { 1, 2, 3 };
-private int b[] = { 6, 5, 4 };
+// Only references to internal variables can be passed around to functions.
+internal int a[] = { 1, 2, 3 };
+internal int b[] = { 6, 5, 4 };
 
 script "Main" enter {
    PrintArray( a );
@@ -48,7 +48,7 @@ struct NumberT {
 
 // Only references to private variables can be assigned to reference variables
 // and passed around to functions.
-private NumberT someNumber = { 123 };
+internal NumberT someNumber = { 123 };
 
 script "Main" enter {
    NumberT& number = someNumber;

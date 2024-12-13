@@ -14,9 +14,9 @@ In an imported library, the predefined macro, `__IMPORTED__`, is available. It i
 #endif
 ```
 
-<h4>Private visibility</h4>
+<h4>Internal visibility</h4>
 
-A library can have private objects, which can be variables, functions, and unnamed enumerations. Only the library can see its private objects. A library that imports another library will not be able to see the private objects of the imported library:
+A library can have internal objects, which can be variables, functions, and unnamed enumerations. Only the library can see its internal objects. A library that imports another library will not be able to see the internal objects of the imported library:
 
 <h6>File: <i>lib1.bcs</i></h6>
 
@@ -27,9 +27,9 @@ int a;
 
 // The following variable, function, and unnamed enumeration are only visible
 // inside "lib1":
-private int b;
-private void F() {}
-private enum { C = 123 };
+internal int b;
+internal void F() {}
+internal enum { C = 123 };
 ```
 
 <h6>File: <i>lib2.bcs</i></h6>
@@ -40,7 +40,7 @@ private enum { C = 123 };
 #import "lib1.bcs"
 
 // This `b` is only visible inside "lib2":
-private int b;
+internal int b;
 
 script "Main" open {
    ++a; // Will increment `a` in "lib1".

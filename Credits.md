@@ -54,4 +54,12 @@ The following people have contributed to the __bcc__ project. The names are list
       </ul>
     </td>
   </tr>
+  <tr>
+    <td><a href="https://github.com/TDRRmk2">TDRR</a></td>
+    <td>
+      <ul>
+        <li>Maintainer of this fork</li>
+      </ul>
+    </td>
+  </tr>
 </table>

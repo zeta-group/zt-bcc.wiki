@@ -1,14 +1,12 @@
 
-__NOTE:__ At this time, due to lack of support for non-function references in the game engine, references to arrays and structure variables (in the default address space, that is, when not using world/global references/pointers) have the following restrictions: 
+<b>NOTE:</b> At this time, due to lack of support for non-function references in the game engine, references to arrays and structure variables (in the default address space, that is, when not using world/global references/pointers) have the following restrictions: 
 
-* Only references to _internal_ arrays and structure variables can be assigned to variables and passed to functions.
+* Only references to <i>internal</i> arrays and structure variables can be assigned to variables and passed to functions.
 * References to arrays and structure variables cannot be shared between libraries. That means you cannot pass an array reference to another library, and you cannot use an array reference in, or returned from, another library.
 
 <h4>Array references</h4>
 
-<pre>
 <i>element-type</i> [] &amp; <i>var</i> = <i>reference</i> ;
-</pre>
 
 In C, when you specify an array, it "decays" into a pointer to the first element of the array. In BCS, something similar happens: when you specify an array, what you actually get is a reference to the array. You can then save that reference into a reference variable, or pass it to a function:
 
@@ -33,9 +31,7 @@ void PrintArray( int[]& array ) {
 
 <h4>Structure variable references</h4>
 
-<pre>
 <i>structure</i> &amp; <i>var</i> = <i>reference</i> ;
-</pre>
 
 Similar to arrays, when you specify a structure variable, what you get is a reference to the structure variable:
 
@@ -63,10 +59,8 @@ void ChangeNumber( NumberT& number ) {
 ```
 
 <h4>Function references</h4>
- 
-<pre>
+
 <i>return-type</i> function( [<i>parameters</i>] ) [<i>qualifiers</i>] &amp; <i>var</i> = <i>reference</i> ;
-</pre>
 
 Similar to arrays and structure variables, when you specify a function, what you get is a reference to the function:
 
@@ -86,7 +80,7 @@ script "Main" enter {
 
 <h4>Nullable references</h4>
 
-The _null reference_ is an invalid reference. A <em>nullable reference</em> is a reference that can either be a valid reference or the null reference. Nullable references can only be assigned to variables of nullable reference type. A nullable reference type is marked with a question mark (`?`) instead of an ampersand (`&`):
+The <i>null reference</i> is an invalid reference. A <em>nullable reference</em> is a reference that can either be a valid reference or the null reference. Nullable references can only be assigned to variables of nullable reference type. A nullable reference type is marked with a question mark (<code>?</code>) instead of an ampersand (<code>&</code>):
 
 ```
 script "Main" enter {
@@ -109,7 +103,7 @@ script "Main" enter {
 
 <h5>From nullable to non-nullable</h5>
 
-A nullable reference cannot be assigned to a non-nullable reference variable. The `!!` operator confirms that a nullable reference is not the null reference by performing the above null check and returns the nullable reference as a non-nullable reference:
+A nullable reference cannot be assigned to a non-nullable reference variable. The <code>!!</code> operator confirms that a nullable reference is not the null reference by performing the above null check and returns the nullable reference as a non-nullable reference:
 
 ```
 script "Main" enter {
@@ -125,9 +119,12 @@ script "Main" enter {
 ```
 
 <h4>Pointers</h4>
-zt-bcc introduces a pointer type, which is specified by using `*` in place of `?`/`&`, primarily for interoperability with other compilers and extreme performance requirements. Unlike reference types, array length is **not** passed around, and null checks aren't done. Pointers are exchangeable with nullable references to structures and functions of the same type, but pointers to arrays cannot be implicitly cast to nullable references to arrays.
+zt-bcc introduces a pointer type, which is specified by using <code>*</code> in place of <code>?</code>/<code>&</code>, primarily for interoperability with other compilers and extreme performance requirements. Unlike reference types, array length is <b>not</b> passed around, and null checks aren't done. Pointers are exchangeable with nullable references to structures and functions of the same type, but pointers to arrays cannot be implicitly cast to nullable references to arrays.
 
-<h4>Address spaces</h4>
+<h4>Void array references</h4>
+Much like void pointers in C, void array references in zt-bcc are the generic reference/pointer type. They cannot be dereferenced, but they can be implicitly converted to and from any other structure/array reference/pointer type.
+
+<h2>Address spaces</h2>
 zt-bcc introduces the ability to have references and pointers into any world/global array. The syntax is as follows:
 
 ```
@@ -135,7 +132,12 @@ struct foo world:0* bar;
 void[] global:0? baz;
 ```
 
-That is, `world/global:index` after the type but before `?`/`*`, where `index` is the index of the global array to be pointed to.
+That is, <code>world/global:index</code> after the type but before <code>?</code>/<code>&</code>, where <code>index</code> is the index of the global array to be pointed to.
 
-<h4>Void array references</h4>
-Much like void pointers in C, void array references in zt-bcc are the generic reference/pointer type. They cannot be dereferenced, but they can be implicitly converted to and from any other structure/array reference/pointer type.
+<h3><code>#pragma pointer_space</code></h3>
+Changes the default address space for all pointers not specifying one from the point of this pragma onwards.
+
+For example:
+* <code>#pragma pointer_space global 12</code>
+* <code>#pragma pointer_space world 5</code>
+* <code>#pragma pointer_space module</code> (this is the default)

@@ -247,7 +247,7 @@ In binary operations, the operands must be of the same type.
    <tr>
       <td><i>operand</i> !!</td>
       <td>Reference</td>
-      <td>See: <a href="https://github.com/wormt/bcc/wiki/References#from-nullable-to-non-nullable">From nullable to non-nullable</a>.</td>
+      <td>See: <a href="https://github.com/zeta-group/zt-bcc/wiki/References#from-nullable-to-non-nullable">From nullable to non-nullable</a>.</td>
    </tr>
 </table>
 

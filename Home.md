@@ -73,6 +73,13 @@
   * [Keywords](https://github.com/zeta-group/zt-bcc/wiki/Grammar#keywords)
   * [Context-sensitive keywords](https://github.com/zeta-group/zt-bcc/wiki/Grammar#context-sensitive-keywords)
   * [Special identifiers that are usable as normal identifiers in BCS](https://github.com/zeta-group/zt-bcc/wiki/Grammar#special-identifiers-that-are-usable-as-normal-identifiers-in-bcs)
+* [libbcs](https://github.com/zeta-group/zt-bcc/wiki/libbcs)
+  * [Memory allocation functions](https://github.com/zeta-group/zt-bcc/wiki/libbcs#memory-allocation-functions)
+  * [Dynamic array functions](https://github.com/zeta-group/zt-bcc/wiki/libbcs#dynamic-array-functions)
+  * [printf-style functions](https://github.com/zeta-group/zt-bcc/wiki/libbcs#printf-style-functions)
+  * [Miscellaneous functions](https://github.com/zeta-group/zt-bcc/wiki/libbcs#miscellaneous-functions)
+  * [Map template](https://github.com/zeta-group/zt-bcc/wiki/libbcs#map-template)
+  * [Configuration macros](https://github.com/zeta-group/zt-bcc/wiki/libbcs#configuration-macros)
 
 ### ZT-BCC
 * [Command-Line Options](https://github.com/zeta-group/zt-bcc/wiki/CommandLineOptions)

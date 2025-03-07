@@ -59,7 +59,7 @@ script 2 enter {
 
 <h4>Strict behavior</h4>
 
-The `strict` qualifier enables [strong types](https://github.com/wormt/bcc/wiki/Types). It tells the compiler not to implicitly cast values of a primitive type to [`raw`](https://github.com/wormt/bcc/wiki/Types#raw-type):
+The `strict` qualifier enables [strong types](https://github.com/zeta-group/zt-bcc/wiki/Types). It tells the compiler not to implicitly cast values of a primitive type to [`raw`](https://github.com/zeta-group/zt-bcc/wiki/Types#raw-type):
 
 ```
 strict namespace Test {
@@ -70,7 +70,7 @@ strict namespace Test {
 }
 ```
 
-The `strict` qualifier also enables [block scoping](https://github.com/wormt/bcc/wiki/Declarations#block-scoping). For every local declaration, the `let` keyword is implied, so you don't need to specify it:
+The `strict` qualifier also enables [block scoping](https://github.com/zeta-group/zt-bcc/wiki/Declarations#block-scoping). For every local declaration, the `let` keyword is implied, so you don't need to specify it:
 
 ```
 strict namespace Test {

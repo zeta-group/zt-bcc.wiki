@@ -16,7 +16,7 @@ In an imported library, the predefined macro, `__IMPORTED__`, is available. It i
 
 <h4>Internal visibility</h4>
 
-A library can have internal objects, which can be variables, functions, and unnamed enumerations. Only the library can see its internal objects. A library that imports another library will not be able to see the internal objects of the imported library:
+A library can have internal objects, which can be variables, functions, and unnamed enumerations. Only the library can see its internal objects. This **does not** affect visibility outside namespaces. A library that imports another library will not be able to see the internal objects of the imported library:
 
 <h6>File: <i>lib1.bcs</i></h6>
 
@@ -49,7 +49,7 @@ script "Main" open {
 }
 ```
 
-You can have as many private variables in your library as you like. When the maximum variable limit is about to be reached, the compiler will combine the remaining private variables into a single array.
+You can have as many internal variables in your library as you like. When the maximum variable limit is about to be reached, the compiler will combine the remaining internal variables into a single array.
 
 <h4>External declarations</h4>
 

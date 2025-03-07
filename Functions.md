@@ -54,7 +54,7 @@ void SomeFunc() {
 ```
 
 `__FUNCTION__` might look like a predefined macro, but it is not a macro. As a
-consequence, it cannot be used in [string literal concatenation](https://github.com/wormt/bcc/wiki/Preprocessor#string-literal-concatenation).
+consequence, it cannot be used in [string literal concatenation](https://github.com/zeta-group/zt-bcc/wiki/Preprocessor#string-literal-concatenation).
 
 <h4>Optional parameters</h4>
 

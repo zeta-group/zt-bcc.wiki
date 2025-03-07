@@ -56,6 +56,50 @@ Copies `size` words from the space pointed to by `src` to the space pointed to b
 
 `memcpy` is a type safe compiler intrinsic in BCS and as such is not provided in libbcs.
 
+# Map template
+libbcs provides a template for associative arrays/maps/dictionaries. This "template" is implemented using macros to generate the necessary specialized code for each type.
+## `LIBBCS_T_MAP_DECL(name, keyType, valType)`
+Forward declares the map type, iterator type and all functions related to them. Use in headers to expose your map type to other libraries.
+`name` is the name of the resulting type. Declares both a `struct name` type, and a `nameT` alias to it. `keyType` is the type of the keys, and `valType` is the type of the values.
+
+## `LIBBCS_T_MAP_DEFN(name, keyType, valType)`
+Defines the map type, iterator type and all functions related to them. This makes the map actually usable.
+
+## Generated functions for the map type
+### `struct name* name_New ()`
+Creates a map of the appropriate type.
+
+### `void name_Delete (struct name* ptr)`
+Frees the memory used by the map pointed to by `ptr`.
+
+### `valType name_Get (struct name* ptr, keyType key)`
+Returns the value on `key`, on the map pointed to by `ptr`. Returns `0` on failure.
+
+### `void name_Put (struct name* ptr, keyType key, valType val)`
+Inserts (or updates) the value on `key` with `val` on the map pointed to by `ptr`.
+
+### `void name_Remove (struct name* ptr, keyType key)`
+Removes the `key` from the map pointed to by `ptr`.
+
+### `bool name_Check (struct name* ptr, keyType key)`
+Returns `true` if the `key` exists in the map pointed to by `ptr`. `false` if it does not.
+
+## Generated functions for the map iterator type
+### `struct nameIterator* nameIterator_New (struct name* map)`
+Creates an iterator for the `map` passed in.
+
+### `struct nameIterator* nameIterator_Delete (struct nameIterator* ptr)`
+Frees the memory used by the map iterator pointed to by `ptr`.
+
+### `bool nameIterator_Next (struct nameIterator* ptr)`
+Returns `false` when there's no more entries in the map being iterated, and `true` otherwise. While it returns `true`, use the next two functions to get the appropriate info.
+
+### `keyType nameIterator_GetKey (struct nameIterator* ptr)`
+Returns the key for the current entry. Do not call before calling `Next` or if `Next` returned `false`.
+
+### `valType nameIterator_GetVal (struct nameIterator* ptr)`
+Returns the value for the current entry. Do not call before calling `Next` or if `Next` returned `false`.
+
 # Configuration macros
 The following macros must be defined before including libbcs to have any effect.
 ## `LIBBCS_ARR_EXTRA`

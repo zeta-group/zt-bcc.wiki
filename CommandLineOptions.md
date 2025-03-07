@@ -89,7 +89,7 @@
 
 [SLADE](https://github.com/sirjuddington/SLADE) supports using BCC as an ACS compiler. The following sections describe how to make SLADE use ZT-BCC. 
 
-Download the [latest version](https://github.com/zeta-group/zt-bcc/releases/latest) of ZT-BCC. Create a new folder, naming it whatever you want. Then extract the contents of the ZIP file into the folder you just created. 
+Download the [latest version](https://github.com/zeta-group/zt-bcc/releases) of ZT-BCC. Create a new folder, naming it whatever you want. Then extract the contents of the ZIP file into the folder you just created. 
 
 #### Setting up ZT-BCC with SLADE
 

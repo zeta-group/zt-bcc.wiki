@@ -101,6 +101,8 @@ Frees the memory used by the map iterator pointed to by `ptr`.
 ### `bool nameIterator_Next (struct nameIterator* ptr)`
 Returns `false` when there's no more entries in the map being iterated, and `true` otherwise. While it returns `true`, use the next two functions to get the appropriate info.
 
+Once there's no more entries in the map, this function will automatically call `nameIterator_Delete` on the iterator.
+
 ### `keyType nameIterator_GetKey (struct nameIterator* ptr)`
 Returns the key for the current entry. Do not call before calling `Next` or if `Next` returned `false`.
 

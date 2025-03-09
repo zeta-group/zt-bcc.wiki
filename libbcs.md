@@ -56,14 +56,21 @@ Copies `size` words from the space pointed to by `src` to the space pointed to b
 
 `memcpy` is a type safe compiler intrinsic in BCS and as such is not provided in libbcs.
 
+## `void memcmp (void[]* a, void[]* b, int size)`
+Compares the first `size` words from the spaces pointed to by `a` and `b` with each other. The sign of the result is the sign of the difference between the values of the first pair of bytes (both interpreted as `int`s) that differ in the objects being compared. 
+
 # Map template
 libbcs provides a template for associative arrays/maps/dictionaries. This "template" is implemented using macros to generate the necessary specialized code for each type.
 ## `LIBBCS_T_MAP_DECL(name, keyType, valType)`
 Forward declares the map type, iterator type and all functions related to them. Use in headers to expose your map type to other libraries.
 `name` is the name of the resulting type. Declares both a `struct name` type, and a `nameT` alias to it. `keyType` is the type of the keys, and `valType` is the type of the values.
 
-## `LIBBCS_T_MAP_DEFN(name, keyType, valType)`
+## `LIBBCS_T_MAP_DEFN(name, keyType, valType, cmpfunc)`
 Defines the map type, iterator type and all functions related to them. This makes the map actually usable.
+
+`cmpfunc` is a comparison function to be used for keys, and must be one of:
+* `LIBBCS_SIMPLE_CMP` - for most single-word types except strings
+* `LIBBCS_STRING_CMP` - for strings, uses ACS `StrCmp`
 
 ## Generated functions for the map type
 ### `struct name* name_New ()`

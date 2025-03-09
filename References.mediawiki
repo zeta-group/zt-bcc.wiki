@@ -132,7 +132,7 @@ struct foo world:0* bar;
 void[] global:0? baz;
 ```
 
-That is, <code>world/global:index</code> after the type but before <code>?</code>/<code>&</code>, where <code>index</code> is the index of the global array to be pointed to.
+That is, <code>world/global:index</code> (or simply <code>module</code> to use the default module storage if you changed it with <code>#pragma pointer_space</code>) after the type but before <code>?</code>/<code>&</code>, where <code>index</code> is the index of the global array to be pointed to.
 
 <h3><code>#pragma pointer_space</code></h3>
 Changes the default address space for all pointers not specifying one from the point of this pragma onwards.

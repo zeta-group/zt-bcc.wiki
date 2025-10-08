@@ -32,24 +32,6 @@ Frees the memory used by the dynamic array `arr`. **This MUST be used for freein
 ## `void[]? arrResize (void[]? arr, int size, int elementSize = 1)`
 Resizes the existing dynamic array `arr` to the specified `size`, with the specified `elementSize`. As with `realloc`, the returned reference may be `null` on failure.
 
-# printf-style functions
-Wrappers for most ZDACS printing functions are available. Only the basic syntax without flags or modifiers is available.
-* `printf`
-* `printboldf`
-* `logf`
-* `strformat` - `StrParam` wrapper
-
-The following conversion format specifiers are available:
-* `%i`/`%d` - prints a decimal number/integer
-* `%c` - prints a character
-* `%f` - prints a fixed point number. Prints more accurately than the native cast type
-* `%s` - prints a string
-* `%n` - equivalent to `n:` cast type in ACS `Print`
-* `%x` - prints a number in hexadecimal
-* `%b` - prints a number in binary
-* `%k` - equivalent to `k:` cast type in ACS `Print`
-* `%l` - equivalent to `l:` cast type in ACS `Print`
-
 # Miscellaneous functions
 ## `void memmove (void[]* dst, void[]* src, int size)`
 Copies `size` words from the space pointed to by `src` to the space pointed to by `dst`. Like C `memmove`, this handles overlapping regions.

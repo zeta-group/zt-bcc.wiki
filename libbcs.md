@@ -38,7 +38,7 @@ Copies `size` words from the space pointed to by `src` to the space pointed to b
 
 `memcpy` is a type safe compiler intrinsic in BCS and as such is not provided in libbcs.
 
-## `void memcmp (void[]* a, void[]* b, int size)`
+## `int memcmp (void[]* a, void[]* b, int size)`
 Compares the first `size` words from the spaces pointed to by `a` and `b` with each other. The sign of the result is the sign of the difference between the values of the first pair of words (both interpreted as `int`s) that differ in the spaces being compared. 
 
 # Map template

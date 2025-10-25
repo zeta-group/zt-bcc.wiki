@@ -94,6 +94,6 @@ Returns the value for the current entry. Do not call before calling `Next` or if
 # Configuration macros
 The following macros must be defined before including libbcs to have any effect.
 ## `LIBBCS_ARR_EXTRA`
-Changes the additional amount of items to allocate for dynamic arrays. Default is `1`.
+Changes the additional amount of items to allocate for dynamic arrays. Default is `8`. Higher values mean the array won't have to be reallocated as often, but at the cost of more memory usage.
 ## `HEAP_SIZE`
 If `#pragma pointer_space` has not been used yet or set to `module`, this controls the size of the module array allocated for the heap. Default is `65536`.

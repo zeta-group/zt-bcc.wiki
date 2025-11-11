@@ -44,3 +44,23 @@ script "abc" enter {
    Print( s: __SCRIPT__ ); // Output: abc
 }
 ```
+---
+In BCS, scripts can now make use of the `return` statement, just like functions do. It behaves like a `terminate` when no return expression is given.
+```
+Script "lol" ENTER
+{
+    return;
+    Print(s:"This code will not be reached.");
+}
+```
+
+If a return expression is given, it will behave as a call to `SetResultValue` followed by the `terminate` statement. Since scripts cannot be assigned return types, the return type is explicitly `raw`.
+```
+int foo;
+
+Script "lol" ENTER
+{
+    foo = Random(1, 50);
+    return foo * 100;
+}
+```
